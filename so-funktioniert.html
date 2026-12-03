@@ -10,12 +10,10 @@
 
   <meta
     name="description"
-    content="Möglichkeiten prüfen, Kosten erfassen und Alternativen auf einer gemeinsamen Grundlage bewerten."
+    content="Möglichkeiten prüfen, Kosten erfassen und Alternativen vergleichen. Eine Beispielrechnung veranschaulicht die Nutzung unserer Software."
   >
 
   <style>
-    
-
     * {
       box-sizing: border-box;
     }
@@ -81,7 +79,7 @@
       text-transform: uppercase;
     }
 
-   
+    /* Kopfbereich */
 
     .seitenkopf {
       background: white;
@@ -130,7 +128,7 @@
       border-bottom-color: #122d29;
     }
 
-    
+    /* Titelbereich */
 
     .titelbereich {
       min-height: 570px;
@@ -147,11 +145,7 @@
           rgba(18, 45, 41, 0.88) 35%,
           rgba(18, 45, 41, 0.45) 70%,
           rgba(18, 45, 41, 0.15) 100%
-        );       
-
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+        );
     }
 
     .titeltext {
@@ -170,7 +164,8 @@
       color: #e0ebe3;
     }
 
-    
+    /* Übersicht */
+
     .ablaufleiste {
       background: #edf4ec;
       border-bottom: 1px solid #d8e3d7;
@@ -202,7 +197,7 @@
       font-size: 12px;
     }
 
-    
+    /* Die drei Schritte */
 
     .schritte {
       padding: 75px 0;
@@ -294,8 +289,6 @@
       font-size: 15px;
     }
 
-    
-
     .abschluss .schrittkarte {
       background: #122d29;
       border-color: #122d29;
@@ -319,33 +312,217 @@
       color: #d0dfd4;
     }
 
-    
+    /* Eingerahmte Beispielrechnung */
 
     .beispielbereich {
-      padding: 60px 0;
+      padding: 75px 0;
+      background: white;
     }
 
-    .beispiel {
+    .kc-rahmen {
+      overflow: hidden;
+      border: 2px solid #122d29;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 8px 8px 0 #e8efdf;
+    }
+
+    .kc-rahmenkopf {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 18px 30px;
+      background: #122d29;
+      color: #e0ebe3;
+      font-size: 14px;
+    }
+
+    .kc-rahmenkopf strong {
+      color: #d6f66f;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .kc-rahmeninhalt {
+      padding: 36px;
+    }
+
+    .kc-beispielkopf {
+      max-width: 850px;
+      margin-bottom: 30px;
+    }
+
+    .kc-beispielkopf h2 {
+      margin-bottom: 20px;
+    }
+
+    .kc-beispielerklaerung {
+      margin-bottom: 20px;
+      color: #24463b;
+      font-size: 18px;
+    }
+
+    .kc-ausgangslage {
+      margin-bottom: 0;
+      color: #53675e;
+    }
+
+    .kc-falldaten {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 40px;
-      padding: 35px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0 0 30px;
+      overflow: hidden;
+      border: 1px solid #d8e3d7;
+      border-radius: 14px;
+      background: #edf4ec;
+    }
+
+    .kc-falldaten div {
+      padding: 22px 24px;
+    }
+
+    .kc-falldaten div + div {
+      border-left: 1px solid #d8e3d7;
+    }
+
+    .kc-falldaten dt {
+      margin-bottom: 4px;
+      color: #53675e;
+      font-size: 14px;
+    }
+
+    .kc-falldaten dd {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .kc-eingabe {
+      max-width: 900px;
+      margin-bottom: 30px;
+    }
+
+    .kc-eingabe h3 {
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .kc-eingabe p {
+      margin-bottom: 0;
+      color: #53675e;
+    }
+
+    .kc-vergleich {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .kc-option {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border: 1px solid #d8e3d7;
+      border-radius: 14px;
+      background: #f7f9f5;
+    }
+
+    .kc-option h3 {
+      margin-bottom: 16px;
+      font-size: 23px;
+    }
+
+    .kc-option > p {
+      color: #53675e;
+    }
+
+    .kc-option dl {
+      margin: auto 0 0;
+    }
+
+    .kc-option dl > div {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid #d8e3d7;
+    }
+
+    .kc-option dt {
+      max-width: 75%;
+      font-size: 16px;
+    }
+
+    .kc-option dd {
+      margin: 0;
+      text-align: right;
+      white-space: nowrap;
+      font-size: 16px;
+    }
+
+    .kc-option .kc-gesamt {
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 20px;
+    }
+
+    .kc-gesamt dt {
+      font-weight: bold;
+    }
+
+    .kc-option .kc-gesamt dd {
+      font-size: clamp(26px, 2.8vw, 36px);
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .kc-option.kc-vorteil {
+      background: #122d29;
+      border-color: #122d29;
+      color: white;
+    }
+
+    .kc-vorteil > p {
+      color: #dce8df;
+    }
+
+    .kc-vorteil dl > div {
+      border-color: #426050;
+    }
+
+    .kc-vorteil .kc-gesamt dd {
+      color: #d6f66f;
+    }
+
+    .kc-auswertung {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+      margin-top: 24px;
+      padding: 30px;
       border-left: 4px solid #8cae58;
       border-radius: 0 12px 12px 0;
       background: #e8efdf;
     }
 
-    .beispiel h2 {
-      margin-bottom: 0;
-      font-size: 28px;
+    .kc-auswertung h3 {
+      margin: 0;
+      font-size: 23px;
     }
 
-    .beispiel p:last-child {
-      margin-bottom: 0;
-      color: #40583f;
+    .kc-auswertung p {
+      margin-bottom: 12px;
     }
 
-   
+    .kc-auswertung p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Fußbereich */
 
     footer {
       padding: 28px 0;
@@ -366,7 +543,25 @@
       color: #53675e;
     }
 
-   
+    /* Kleinere Bildschirme */
+
+    @media (max-width: 1000px) {
+      .kc-vergleich {
+        grid-template-columns: 1fr;
+      }
+
+      .kc-option {
+        padding: 26px;
+      }
+
+      .kc-option dt {
+        max-width: 80%;
+      }
+
+      .kc-option .kc-gesamt dd {
+        font-size: 32px;
+      }
+    }
 
     @media (max-width: 900px) {
       .schritt {
@@ -380,8 +575,7 @@
         font-size: 18px;
       }
 
-      .schrittkarte,
-      .beispiel {
+      .schrittkarte {
         grid-template-columns: 1fr;
       }
 
@@ -389,13 +583,7 @@
         border-left: 0;
         border-top: 1px solid #d8e3d7;
       }
-
-      .beispiel {
-        gap: 20px;
-      }
     }
-
-    
 
     @media (max-width: 700px) {
       .kopfleiste {
@@ -416,12 +604,12 @@
       .titelbereich {
         min-height: 500px;
         padding: 60px 0;
-
         background-image:
           linear-gradient(
             rgba(18, 45, 41, 0.88),
             rgba(18, 45, 41, 0.88)
-        );      }
+          );
+      }
 
       .einleitung {
         font-size: 17px;
@@ -454,11 +642,54 @@
       }
 
       .beispielbereich {
-        padding: 45px 0;
+        padding: 50px 0;
       }
 
-      .beispiel {
-        padding: 26px;
+      .kc-rahmen {
+        box-shadow: 5px 5px 0 #e8efdf;
+      }
+
+      .kc-rahmenkopf {
+        padding: 16px 20px;
+      }
+
+      .kc-rahmeninhalt {
+        padding: 24px 20px;
+      }
+
+      .kc-beispielkopf h2 {
+        font-size: 28px;
+      }
+
+      .kc-beispielerklaerung {
+        font-size: 17px;
+      }
+
+      .kc-falldaten,
+      .kc-auswertung {
+        grid-template-columns: 1fr;
+      }
+
+      .kc-falldaten div {
+        padding: 20px 24px;
+      }
+
+      .kc-falldaten div + div {
+        border-left: 0;
+        border-top: 1px solid #d8e3d7;
+      }
+
+      .kc-option {
+        padding: 22px;
+      }
+
+      .kc-option dt {
+        max-width: 72%;
+      }
+
+      .kc-auswertung {
+        gap: 16px;
+        padding: 22px;
       }
 
       .fusszeile {
@@ -478,21 +709,15 @@
       </a>
 
       <nav class="hauptnavigation" aria-label="Hauptnavigation">
-        <a href="index.html">
-          Startseite
-        </a>
+        <a href="index.html">Startseite</a>
 
         <a href="so-funktioniert.html" aria-current="page">
           So funktioniert’s
         </a>
 
-        <a href="video.html">
-          Pitch-Video
-        </a>
+        <a href="video.html">Pitch-Video</a>
 
-        <a href="kontakt.html">
-          Kontakt
-        </a>
+        <a href="kontakt.html">Kontakt</a>
       </nav>
 
     </div>
@@ -558,6 +783,7 @@
 
           <div class="schrittkarte">
             <div class="schritttext">
+
               <p class="kleine-ueberschrift">
                 Die fachliche Grundlage
               </p>
@@ -570,6 +796,7 @@
                 Voraussetzungen und Qualitätsanforderungen erfüllen.
                 Ungeeignete Möglichkeiten werden ausgeschlossen.
               </p>
+
             </div>
 
             <div class="details">
@@ -593,6 +820,7 @@
 
           <div class="schrittkarte">
             <div class="schritttext">
+
               <p class="kleine-ueberschrift">
                 Den Aufwand bestimmen
               </p>
@@ -606,6 +834,7 @@
                 unterscheidbar, damit die spätere Bewertung
                 nachvollziehbar ist.
               </p>
+
             </div>
 
             <div class="details">
@@ -629,6 +858,7 @@
 
           <div class="schrittkarte">
             <div class="schritttext">
+
               <p class="kleine-ueberschrift">
                 Das Ergebnis einordnen
               </p>
@@ -636,12 +866,13 @@
               <h2>Alternativen vergleichen.</h2>
 
               <p>
-                KostenCheck stellt die wirtschaftlichen Auswirkungen
+                Unsere Software stellt die wirtschaftlichen Auswirkungen
                 gegenüber. Neben der Gesamtsumme werden
                 Annahmen und Unsicherheiten betrachtet.
                 Die abschließende Auswahl treffen
                 die verantwortlichen Personen im Unternehmen.
               </p>
+
             </div>
 
             <div class="details">
@@ -660,27 +891,225 @@
       </div>
     </section>
 
-    <section class="beispielbereich">
+    <!-- Eingerahmte Beispielrechnung -->
+
+    <section
+      class="beispielbereich"
+      aria-labelledby="kc-beispieltitel"
+    >
       <div class="container">
-        <div class="beispiel">
 
-          <div>
-            <p class="kleine-ueberschrift">
-              Ein wichtiger Unterschied
-            </p>
+        <div class="kc-rahmen">
 
-            <h2>Auch der Ersatz gehört dazu.</h2>
+          <div class="kc-rahmenkopf">
+            <strong>Beispielrechnung</strong>
+            <span>Zur Veranschaulichung</span>
           </div>
 
-          <p>
-            Benötigt ein Auftrag weiterhin 100 einwandfreie
-            Gehäuse, reicht das Entsorgen der fehlerhaften
-            Teile nicht aus. Die notwendige Ersatzbeschaffung
-            muss ebenfalls berücksichtigt werden,
-            damit alle verglichenen Wege dasselbe Ziel erfüllen.
-          </p>
+          <div class="kc-rahmeninhalt">
 
+            <div class="kc-beispielkopf">
+
+              <h2 id="kc-beispieltitel">
+                100 Gehäuse. Drei Handlungswege.
+              </h2>
+
+              <p class="kc-beispielerklaerung">
+                Diese Beispielrechnung veranschaulicht,
+                wie Sie mit unserer Software die Kosten von
+                Nacharbeit, Neuproduktion und Entsorgung mit
+                Ersatzbeschaffung vergleichen und eine
+                fundierte Entscheidung treffen können.
+              </p>
+
+              <p class="kc-ausgangslage">
+                Bei der Qualitätsprüfung fallen Lackfehler an
+                100 Gehäusen auf. Der Kunde benötigt weiterhin
+                100 einwandfreie Gehäuse.
+                Ihre Fachpersonen haben bestätigt, dass die
+                Fehler durch Nacharbeit behoben werden können.
+                Auch Neuproduktion und Ersatzbeschaffung erfüllen
+                im Beispiel die Qualitätsanforderungen
+                und den Liefertermin.
+              </p>
+
+            </div>
+
+            <dl class="kc-falldaten">
+
+              <div>
+                <dt>Betroffene Menge</dt>
+                <dd>100 Gehäuse</dd>
+              </div>
+
+              <div>
+                <dt>Qualitätsabweichung</dt>
+                <dd>Lackfehler</dd>
+              </div>
+
+              <div>
+                <dt>Benötigtes Ergebnis</dt>
+                <dd>100 einwandfreie Gehäuse</dd>
+              </div>
+
+            </dl>
+
+            <div class="kc-eingabe">
+
+              <h3>Diese Angaben erfassen Sie.</h3>
+
+              <p>
+                Sie legen den Fall mit Menge und Fehlerbild an
+                und hinterlegen die fachlich freigegebenen
+                Handlungswege. Anschließend erfassen Sie den
+                zusätzlichen Aufwand: Für die Nacharbeit sind
+                beispielsweise 5 Arbeitsstunden zu je 60&nbsp;€,
+                Material für 100&nbsp;€ und eine erneute
+                Prüfung für 80&nbsp;€ vorgesehen.
+                Die Werte für die anderen Möglichkeiten werden
+                auf derselben Grundlage ergänzt.
+              </p>
+
+            </div>
+
+            <div
+              class="kc-vergleich"
+              aria-label="Kostenvergleich der drei Handlungswege"
+            >
+
+              <article class="kc-option kc-vorteil">
+
+                <h3>Nacharbeiten</h3>
+
+                <p>
+                  Die vorhandenen Gehäuse werden
+                  überarbeitet und erneut geprüft.
+                </p>
+
+                <dl>
+
+                  <div>
+                    <dt>Arbeit: 5 Std. × 60&nbsp;€</dt>
+                    <dd>300&nbsp;€</dd>
+                  </div>
+
+                  <div>
+                    <dt>Zusätzliches Material</dt>
+                    <dd>100&nbsp;€</dd>
+                  </div>
+
+                  <div>
+                    <dt>Erneute Qualitätsprüfung</dt>
+                    <dd>80&nbsp;€</dd>
+                  </div>
+
+                  <div class="kc-gesamt">
+                    <dt>Gesamt</dt>
+                    <dd>480&nbsp;€</dd>
+                  </div>
+
+                </dl>
+              </article>
+
+              <article class="kc-option">
+
+                <h3>Neu produzieren</h3>
+
+                <p>
+                  100 neue Gehäuse werden hergestellt;
+                  die fehlerhaften Teile werden entsorgt.
+                </p>
+
+                <dl>
+
+                  <div>
+                    <dt>
+                      Herstellung inkl. Prüfung:
+                      100 × 9&nbsp;€
+                    </dt>
+                    <dd>900&nbsp;€</dd>
+                  </div>
+
+                  <div>
+                    <dt>Entsorgung: 100 × 0,50&nbsp;€</dt>
+                    <dd>50&nbsp;€</dd>
+                  </div>
+
+                  <div class="kc-gesamt">
+                    <dt>Gesamt</dt>
+                    <dd>950&nbsp;€</dd>
+                  </div>
+
+                </dl>
+              </article>
+
+              <article class="kc-option">
+
+                <h3>Entsorgen und ersetzen</h3>
+
+                <p>
+                  Die fehlerhaften Gehäuse werden entsorgt
+                  und 100 passende Ersatzteile zugekauft.
+                </p>
+
+                <dl>
+
+                  <div>
+                    <dt>
+                      Ersatzkauf inkl. Beschaffung:
+                      100 × 10,50&nbsp;€
+                    </dt>
+                    <dd>1.050&nbsp;€</dd>
+                  </div>
+
+                  <div>
+                    <dt>Entsorgung: 100 × 0,50&nbsp;€</dt>
+                    <dd>50&nbsp;€</dd>
+                  </div>
+
+                  <div class="kc-gesamt">
+                    <dt>Gesamt</dt>
+                    <dd>1.100&nbsp;€</dd>
+                  </div>
+
+                </dl>
+              </article>
+
+            </div>
+
+            <div class="kc-auswertung">
+
+              <h3>Ergebnis der Beispielrechnung.</h3>
+
+              <div>
+
+                <p>
+                  <strong>
+                    In diesem Beispiel ist die Nacharbeit
+                    mit 480&nbsp;€ die günstigste Möglichkeit.
+                  </strong>
+                </p>
+
+                <p>
+                  Sie liegt 470&nbsp;€ unter der Neuproduktion
+                  und 620&nbsp;€ unter der Entsorgung
+                  mit Ersatzkauf.
+                </p>
+
+                <p>
+                  Sie prüfen die gegenübergestellten Angaben
+                  und treffen die Entscheidung im Unternehmen.
+                  Wäre die Nacharbeit fachlich nicht zulässig
+                  oder nicht rechtzeitig möglich, müsste sie
+                  vor dem Vergleich ausgeschlossen werden.
+                </p>
+
+              </div>
+            </div>
+
+          </div>
         </div>
+
       </div>
     </section>
 
